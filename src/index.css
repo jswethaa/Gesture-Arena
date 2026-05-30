@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #0a0b1a;
+    color: #e2e8f0;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-neon-pink {
+    color: #FF4D8D;
+    text-shadow: 0 0 10px #FF4D8D, 0 0 20px #FF4D8D60;
+  }
+
+  .text-neon-blue {
+    color: #00E0FF;
+    text-shadow: 0 0 10px #00E0FF, 0 0 20px #00E0FF60;
+  }
+
+  .text-neon-green {
+    color: #A3FF12;
+    text-shadow: 0 0 10px #A3FF12, 0 0 20px #A3FF1260;
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 15px #FF4D8D80, 0 0 30px #FF4D8D40, inset 0 0 15px #FF4D8D20;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 15px #00E0FF80, 0 0 30px #00E0FF40;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 15px #A3FF1280, 0 0 30px #A3FF1240;
+  }
+
+  .border-neon-pink {
+    border-color: #FF4D8D;
+    box-shadow: 0 0 8px #FF4D8D60, inset 0 0 8px #FF4D8D10;
+  }
+
+  .border-neon-blue {
+    border-color: #00E0FF;
+    box-shadow: 0 0 8px #00E0FF60;
+  }
+
+  .border-neon-green {
+    border-color: #A3FF12;
+    box-shadow: 0 0 8px #A3FF1260;
+  }
+
+  .clip-skew {
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .clip-skew-lg {
+    clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+  }
+
+  .glass-card {
+    background: rgba(17, 19, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 77, 141, 0.15);
+  }
+
+  .glass-card-blue {
+    background: rgba(17, 19, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 224, 255, 0.15);
+  }
+
+  .glass-card-green {
+    background: rgba(17, 19, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(163, 255, 18, 0.15);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #FF4D8D 0%, #FF8CC8 40%, #00E0FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(0, 224, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 224, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-bg {
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 77, 141, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 20% 50%, rgba(0, 224, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 80% 50%, rgba(163, 255, 18, 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #0a0b1a 0%, #0d0f2a 50%, #0a0b1a 100%);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .radar-grid {
+    background-image: 
+      linear-gradient(rgba(0, 224, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 224, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 50%;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF4D8D60;
+  border-radius: 2px;
+}
+
+/* Fighter silhouette glow rays */
+.light-ray {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 77, 141, 0.3) 30%, transparent 100%);
+  filter: blur(8px);
+}
+
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.2;
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+  transform-origin: center center;
+}
+
+.animate-crt-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 4s linear infinite;
+}
